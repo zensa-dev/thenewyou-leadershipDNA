@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#080810"/>
+<meta property="og:title" content="Tipe Leadership Kamu yang Mana? — @thenewyou.indonesia"/>
+<meta property="og:description" content="Bukan sekadar quiz. Assessment berbasis riset untuk menemukan DNA kepemimpinan kamu."/>
+<title>DNA Kepemimpinan Kamu — @thenewyou.indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#080810;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;min-height:100svh}
+.page.show{display:block}
+#intro.show,#demo.show{display:flex;flex-direction:column}
+
+/* ══════════════════════════════
+   INTRO
+══════════════════════════════ */
+#intro{
+  background:#080810;
+  align-items:center;justify-content:flex-start;
+}
+
+.intro-top{
+  width:100%;padding:52px 24px 40px;text-align:center;
+  background:radial-gradient(ellipse 120% 80% at 50% -10%, rgba(124,58,237,0.4) 0%, transparent 60%),
+             radial-gradient(ellipse 80% 60% at 90% 80%, rgba(236,72,153,0.2) 0%, transparent 55%),
+             #080810;
+  position:relative;
+}
+.intro-top::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:60px;
+  background:linear-gradient(to bottom,transparent,#080810);
+  pointer-events:none;
+}
+
+.brand-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,rgba(236,72,153,.15),rgba(139,92,246,.15));
+  border:1px solid rgba(236,72,153,.35);
+  border-radius:999px;padding:8px 18px;margin-bottom:28px;
+  font-size:13px;font-weight:700;color:rgba(255,255,255,.85);
+  letter-spacing:.3px;
+  box-shadow:0 0 24px rgba(236,72,153,.15);
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.8)}}
+
+.intro-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,11vw,68px);
+  font-weight:800;line-height:.93;letter-spacing:-2px;
+  margin-bottom:20px;
+}
+.intro-title .t1{display:block;color:rgba(255,255,255,.9)}
+.intro-title .t2{
+  display:block;
+  background:linear-gradient(135deg,#f472b6 0%,#a78bfa 40%,#60a5fa 80%,#34d399 100%);
+  background-size:200%;animation:grad 5s linear infinite;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+@keyframes grad{0%{background-position:0%}100%{background-position:200%}}
+
+.intro-sub{
+  font-size:15px;color:rgba(255,255,255,.45);line-height:1.8;
+  max-width:300px;margin:0 auto 22px;
+}
+.ref-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;color:rgba(255,255,255,.35);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;padding:5px 12px;
+}
+
+.intro-body{
+  width:100%;max-width:440px;margin:0 auto;
+  padding:32px 20px 48px;
+}
+
+.archetype-preview{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;
+}
+.arch-chip{
+  padding:14px 10px;border-radius:16px;text-align:center;
+  font-size:13px;font-weight:700;line-height:1.4;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.8);cursor:default;
+  transition:transform .2s;
+}
+.arch-chip:hover{transform:translateY(-2px)}
+.arch-chip .emoji{display:block;font-size:22px;margin-bottom:4px}
+.arch-chip .rare{font-size:10px;font-weight:500;color:rgba(255,255,255,.35);margin-top:3px}
+
+.hook-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:18px;margin-bottom:24px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.hook-icon{font-size:22px;flex-shrink:0}
+.hook-txt{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7}
+.hook-txt strong{color:rgba(255,255,255,.85)}
+
+.btn-cta{
+  width:100%;padding:19px;
+  background:linear-gradient(135deg,#ec4899,#8b5cf6,#3b82f6);
+  border:none;border-radius:999px;color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;
+  cursor:pointer;letter-spacing:.3px;
+  box-shadow:0 0 50px rgba(139,92,246,.4);
+  transition:transform .15s,box-shadow .15s;
+  position:relative;overflow:hidden;
+}
+.btn-cta::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.btn-cta:hover::before{opacity:1}
+.btn-cta:active{transform:scale(.97)}
+
+/* ══════════════════════════════
+   DEMO
+══════════════════════════════ */
+#demo{background:#080810;padding:0 0 48px}
+
+.demo-hero{
+  background:radial-gradient(ellipse 100% 100% at 50% 0%,rgba(124,58,237,.35),transparent 60%),#080810;
+  padding:48px 24px 32px;text-align:center;
+}
+.demo-hero h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px}
+.demo-hero p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:280px;margin:0 auto}
+
+.demo-body{padding:28px 20px 0;width:100%;max-width:440px;margin:0 auto;flex:1}
+
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.field input,.field select{
+  width:100%;padding:15px 16px;
+  background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.1);
+  border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:15px;color:#fff;outline:none;
+  transition:border-color .2s,background .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.field input::placeholder{color:rgba(255,255,255,.25)}
+.field input:focus,.field select:focus{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.07)}
+.field select option{background:#1a1a2e;color:#fff}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);pointer-events:none}
+
+.btn-demo{
+  width:100%;padding:17px;margin-top:6px;
+  background:linear-gradient(135deg,#ec4899,#8b5cf6);
+  border:none;border-radius:999px;color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;box-shadow:0 4px 30px rgba(139,92,246,.35);transition:transform .15s;
+}
+.btn-demo:active{transform:scale(.97)}
+.skip-btn{
+  display:block;text-align:center;margin-top:14px;
+  font-size:13px;color:rgba(255,255,255,.3);cursor:pointer;
+  background:none;border:none;width:100%;font-family:'Plus Jakarta Sans',sans-serif;
+  text-decoration:underline;
+}
+
+/* ══════════════════════════════
+   QUIZ
+══════════════════════════════ */
+#quiz{
+  display:none;flex-direction:column;
+  background:#080810;
+}
+#quiz.show{display:flex}
+
+.qbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,8,16,.92);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:14px 20px 10px;
+}
+.qbar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q-counter{font-size:12px;font-weight:600;color:rgba(255,255,255,.35);letter-spacing:.5px;text-transform:uppercase}
+.q-pct{font-size:13px;font-weight:700;color:#a78bfa}
+.prog-track{height:4px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#ec4899,#8b5cf6,#60a5fa);border-radius:999px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+.qbody{flex:1;padding:28px 20px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+.sc-card{
+  background:rgba(236,72,153,.07);
+  border-left:3px solid #ec4899;
+  border-radius:14px;padding:14px 16px;margin-bottom:18px;
+}
+.sc-tag{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#ec4899;font-weight:700;margin-bottom:5px}
+.sc-txt{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7}
+
+.q-text{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(18px,5.5vw,24px);
+  font-weight:700;line-height:1.3;margin-bottom:22px;
+  color:#fff;
+}
+
+.opts-list{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+
+.opt{
+  width:100%;text-align:left;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:16px 18px;
+  color:rgba(255,255,255,.75);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:15px;font-weight:500;line-height:1.55;
+  cursor:pointer;transition:all .18s;
+}
+.opt:active{transform:scale(.985)}
+.opt.sel{
+  border-color:#8b5cf6;
+  background:rgba(139,92,246,.12);
+  color:#fff;font-weight:600;
+}
+.opt.sel::before{content:'✓  ';color:#a78bfa}
+
+.qfoot{
+  position:sticky;bottom:0;z-index:20;
+  background:rgba(8,8,16,.92);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:12px 20px;
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.q-answered{font-size:13px;color:rgba(255,255,255,.28)}
+.btn-next{
+  padding:13px 28px;
+  background:linear-gradient(135deg,#ec4899,#8b5cf6);
+  border:none;border-radius:999px;color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;opacity:.25;pointer-events:none;
+  transition:opacity .2s,transform .1s;white-space:nowrap;
+}
+.btn-next.on{opacity:1;pointer-events:auto}
+.btn-next.on:active{transform:scale(.96)}
+
+/* ══════════════════════════════
+   LOADING REVEAL
+══════════════════════════════ */
+#loading{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100svh;padding:40px 24px;text-align:center;
+  background:#080810;
+}
+#loading.show{display:flex}
+
+.loading-orb{
+  width:120px;height:120px;border-radius:50%;
+  margin-bottom:40px;position:relative;
+  background:conic-gradient(from 0deg,#ec4899,#8b5cf6,#60a5fa,#34d399,#ec4899);
+  animation:spin 3s linear infinite;
+}
+.loading-orb::before{
+  content:'';position:absolute;inset:8px;
+  background:#080810;border-radius:50%;
+}
+.loading-orb::after{
+  content:'🧬';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);font-size:32px;
+  animation:spin 3s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.loading-steps{width:100%;max-width:320px}
+.loading-step{
+  font-size:15px;color:rgba(255,255,255,.25);
+  padding:8px 0;transition:color .5s;text-align:left;
+  display:flex;align-items:center;gap:10px;
+}
+.loading-step.done{color:rgba(255,255,255,.8)}
+.loading-step .step-icon{font-size:16px;width:24px;text-align:center}
+.loading-step .step-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.15);flex-shrink:0;
+  transition:background .5s,box-shadow .5s;
+}
+.loading-step.done .step-dot{background:#34d399;box-shadow:0 0 10px #34d399}
+
+/* ══════════════════════════════
+   RESULTS
+══════════════════════════════ */
+#results{background:#080810;padding-bottom:60px}
+
+.res-hero{
+  min-height:55svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:52px 24px 44px;text-align:center;
+  position:relative;overflow:hidden;
+}
+
+.rarity-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:999px;padding:6px 16px;margin-bottom:24px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;
+  border:1px solid currentColor;
+  animation:fadeIn .6s ease both .2s;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.archetype-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(13px,4vw,18px);
+  font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:10px;
+  animation:fadeIn .6s ease both .4s;
+}
+
+.archetype-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(42px,12vw,88px);
+  font-weight:800;line-height:.9;letter-spacing:-3px;
+  margin-bottom:20px;
+  animation:fadeIn .7s ease both .5s;
+}
+
+.archetype-tagline{
+  font-size:16px;color:rgba(255,255,255,.55);
+  line-height:1.75;max-width:320px;margin:0 auto 24px;
+  font-style:italic;
+  animation:fadeIn .7s ease both .7s;
+}
+
+.maturity-row{
+  display:flex;align-items:center;gap:8px;
+  animation:fadeIn .7s ease both .9s;
+}
+.maturity-badge{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:8px 18px;font-size:13px;
+}
+.mb-label{color:rgba(255,255,255,.4);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.mb-val{font-weight:700;color:#fff}
+
+.res-body{padding:0 20px;max-width:520px;margin:0 auto}
+
+.reveal-card{
+  border-radius:22px;padding:28px 24px;margin-bottom:16px;
+  animation:fadeIn .7s ease both;
+}
+
+.rc-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.rc-heading{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:14px;line-height:1.2}
+.rc-body{font-size:15px;line-height:1.8;opacity:.9}
+.rc-paper{
+  background:rgba(0,0,0,.25);border-radius:12px;
+  padding:13px 16px;margin-top:16px;font-size:13px;
+  line-height:1.7;font-style:italic;opacity:.8;
+}
+
+.info-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:22px;padding:24px 20px;margin-bottom:16px;
+  animation:fadeIn .7s ease both;
+}
+.ic-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:18px}
+.ic-body{font-size:14px;color:rgba(255,255,255,.6);line-height:1.8}
+
+/* Score bars */
+.score-item{margin-bottom:18px}
+.score-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.score-name{font-size:13px;font-weight:700}
+.score-pct{font-family:'Syne',sans-serif;font-size:19px;font-weight:800}
+.bar-bg{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-bottom:5px}
+.bar-fill{height:100%;border-radius:999px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.score-label{font-size:11px;color:rgba(255,255,255,.35)}
+
+/* Dev recs */
+.dev-item{
+  border-left:3px solid currentColor;padding-left:16px;margin-bottom:18px;
+}
+.dev-title{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.dev-body{font-size:14px;color:rgba(255,255,255,.55);line-height:1.75}
+
+/* Share */
+.share-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:22px;padding:24px 20px;margin-bottom:16px;
+}
+.share-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
+.share-desc{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:16px;line-height:1.6}
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-btn{
+  padding:14px 12px;border-radius:14px;
+  border:1.5px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:all .15s;
+}
+.share-btn:active{transform:scale(.97)}
+.share-btn.primary{
+  background:linear-gradient(135deg,#ec4899,#8b5cf6);
+  border-color:transparent;
+  box-shadow:0 4px 24px rgba(236,72,153,.3);
+}
+.preview-canvas{
+  width:100%;border-radius:14px;margin-top:14px;display:none;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+/* Refs */
+.refs-section{border-top:1px solid rgba(255,255,255,.07);padding-top:18px;margin-top:18px}
+.refs-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.25);margin-bottom:12px;font-weight:700}
+.ref-item{font-size:12px;color:rgba(255,255,255,.3);line-height:1.7;margin-bottom:7px}
+
+.btn-restart{
+  display:block;width:100%;padding:16px;margin-top:4px;
+  background:transparent;border:1.5px solid rgba(255,255,255,.1);
+  border-radius:999px;color:rgba(255,255,255,.4);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .15s;text-align:center;
+}
+.btn-restart:active{background:rgba(255,255,255,.06);color:#fff}
+
+.brand-footer{
+  text-align:center;padding:24px 20px 12px;
+  font-size:12px;color:rgba(255,255,255,.25);line-height:1.7;
+}
+.brand-footer strong{color:rgba(139,92,246,.8)}
+
+/* Hidden canvas for story */
+#storyCanvas{display:none}
+
+@media(min-width:540px){
+  .qbody{max-width:600px;margin:0 auto;width:100%}
+  .qbar,.qfoot{padding-left:max(20px,calc(50vw - 300px));padding-right:max(20px,calc(50vw - 300px))}
+  .res-body{padding:0 24px}
+  .opt:hover{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.08)}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="page show">
+  <div class="intro-top">
+    <div class="brand-pill"><span class="live-dot"></span>📸 @thenewyou.indonesia</div>
+    <h1 class="intro-title">
+      <span class="t1">DNA</span>
+      <span class="t2">Kepemimpinan</span>
+      <span class="t1" style="font-size:clamp(20px,6vw,38px);letter-spacing:-1px;opacity:.6">kamu yang mana?</span>
+    </h1>
+    <p class="intro-sub">Bukan sekadar kuis. Assessment berbasis Multifactor Leadership Questionnaire untuk menemukan tipe kepemimpinan transformatif kamu — lengkap dengan rarity score.</p>
+    <div class="ref-badge">📄 Bass &amp; Avolio (1994) · Kouzes &amp; Posner (2017) · Sosik et al. (2019)</div>
+  </div>
+  <div class="intro-body">
+    <div class="archetype-preview">
+      <div class="arch-chip">
+        <span class="emoji">⭐</span>The North Star
+        <div class="rare">16% orang</div>
+      </div>
+      <div class="arch-chip">
+        <span class="emoji">🔭</span>The Visionary
+        <div class="rare">19% orang</div>
+      </div>
+      <div class="arch-chip">
+        <span class="emoji">🏗</span>The Architect
+        <div class="rare">13% orang</div>
+      </div>
+      <div class="arch-chip">
+        <span class="emoji">⚓</span>The Anchor
+        <div class="rare">21% orang</div>
+      </div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">🔮</div>
+      <div class="hook-txt"><strong>+6 tipe blend archetype</strong> tersembunyi hanya bisa terungkap kalau dua dimensimu berimbang — dan tipe-tipe blend ini ada di antara <strong>5–8% populasi.</strong></div>
+    </div>
+    <button class="btn-cta" id="btnStart">Temukan DNA Kepemimpinanmu →</button>
+    <div style="text-align:center;margin-top:20px;font-size:13px;color:rgba(255,255,255,.3)">
+      Ikuti kami untuk konten kepemimpinan lebih lanjut →<br>
+      <a href="https://instagram.com/thenewyou.indonesia" target="_blank" style="color:rgba(236,72,153,.8);font-weight:700;text-decoration:none">@thenewyou.indonesia</a>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div id="demo" class="page">
+  <div class="demo-hero">
+    <h2>Satu langkah sebelum mulai…</h2>
+    <p>Jawab 3 hal ini agar hasilmu lebih personal dan relevan.</p>
+  </div>
+  <div class="demo-body">
+    <div class="field">
+      <label>Nama (opsional)</label>
+      <input type="text" id="dName" placeholder="Nama kamu..."/>
+    </div>
+    <div class="field">
+      <label>Saya saat ini adalah…</label>
+      <div class="sel-wrap">
+        <select id="dRole">
+          <option value="">Pilih peranmu</option>
+          <option value="pelajar">Pelajar / Mahasiswa</option>
+          <option value="fresh">Fresh Graduate</option>
+          <option value="pro_early">Profesional Awal (1–3 thn)</option>
+          <option value="pro_mid">Profesional Menengah (3–7 thn)</option>
+          <option value="manager">Manajer / Team Lead</option>
+          <option value="founder">Founder / Wirausaha</option>
+          <option value="lain">Lainnya</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Kota / Wilayah</label>
+      <input type="text" id="dCity" placeholder="Jakarta, Bandung, Surabaya..."/>
+    </div>
+    <button class="btn-demo" id="btnDemo">Mulai Assessment (20 pertanyaan) →</button>
+    <button class="skip-btn" id="btnSkip">Lewati, langsung mulai</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="page">
+  <div class="qbar">
+    <div class="qbar-row">
+      <span id="qcounter" class="q-counter">1 / 20</span>
+      <span id="qpct" class="q-pct">0%</span>
+    </div>
+    <div class="prog-track"><div id="pfill" class="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="qbody">
+    <div id="sccard" class="sc-card" style="display:none">
+      <div class="sc-tag">🎬 Skenario</div>
+      <div id="sctxt" class="sc-txt"></div>
+    </div>
+    <div id="qtxt" class="q-text"></div>
+    <div id="opts" class="opts-list"></div>
+  </div>
+  <div class="qfoot">
+    <span id="qanswered" class="q-answered">0 / 20 dijawab</span>
+    <button class="btn-next" id="btnNext">Lanjut →</button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading" class="page">
+  <div class="loading-orb"></div>
+  <div class="loading-steps" id="loadingSteps"></div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="page">
+  <div class="res-hero" id="resHero"></div>
+  <div class="res-body" id="resBody"></div>
+  <div class="brand-footer">
+    <div style="font-size:18px;font-weight:800;color:rgba(255,255,255,.88);margin-bottom:6px">@thenewyou.indonesia</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:14px;line-height:1.6">Follow untuk konten kepemimpinan,<br>growth mindset & personal development</div>
+    <a href="https://instagram.com/thenewyou.indonesia" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 4px 20px rgba(236,72,153,.3)">📸 Follow di Instagram</a>
+    <div style="margin-top:18px;font-size:11px;color:rgba(255,255,255,.18);line-height:1.7">Berdasarkan riset Transformational Leadership<br>Bass &amp; Avolio (1994) · Kouzes &amp; Posner (2017)</div>
+  </div>
+</div>
+
+<canvas id="storyCanvas" width="1080" height="1920"></canvas>
+
+<script>
+/* ══════════════════════════════════════
+   ARCHETYPES
+══════════════════════════════════════ */
+var ARCH = {
+  /* 4 PURE */
+  NS: {
+    id:'NS', name:'The North Star', emoji:'⭐', dim:'II',
+    rarity:16, color:'#f472b6', color2:'#c026d3',
+    bg:'linear-gradient(160deg,#4a0080 0%,#1e0040 50%,#0d0020 100%)',
+    tagline:'"Di dunia yang penuh noise, kamu adalah sinyal yang jelas."',
+    desc:'Ada satu hal yang orang-orang paling ingat dari kamu: kamu tidak pernah berubah bergantung pada siapa yang ada di ruangan. Nilai yang kamu pegang bukan dekorasi — itu adalah struktur tulang dari setiap keputusan yang kamu buat. Orang-orang tidak mengikutimu karena jabatanmu. Mereka mengikutimu karena kamu konsisten ketika tidak ada yang melihat. Dan itulah yang langka.',
+    paper:'Bass & Avolio (1994): Idealized Influence — pemimpin yang menjadi rujukan moral tim melalui konsistensi etika yang dibangun dari tindakan sehari-hari, bukan deklarasi.',
+    tip:'Kerentanan yang kamu tunjukkan bukan kelemahan — itu adalah bukti integritas. Orang mengikuti pemimpin yang berani jujur tentang keterbatasannya.',
+    dev:['Latih "nilai tes": setiap keputusan besar, tanya dulu — apakah ini mencerminkan nilai yang kamu mau diingat?','Minta feedback 360° dari orang yang paling sering melihatmu dalam tekanan — mereka tahu versi aslimu.','Baca: The Speed of Trust (Stephen Covey) — bagaimana kepercayaan dibangun melalui perilaku, bukan kata-kata.'],
+    figure:'Nelson Mandela, Bung Karno'
+  },
+  V: {
+    id:'V', name:'The Visionary', emoji:'🔭', dim:'IM',
+    rarity:19, color:'#60a5fa', color2:'#06b6d4',
+    bg:'linear-gradient(160deg,#003a80 0%,#001e40 50%,#000d20 100%)',
+    tagline:'"Kamu bisa membuat orang percaya pada hal yang belum ada."',
+    desc:'Frustrasi terbesarmu adalah ketika kamu harus menjelaskan visi yang sudah jelas tergambar di kepalamu ke orang yang tidak bisa "melihatnya". Kamu bukan sekadar pemimpi — kamu adalah orang yang bisa membuat sesuatu yang belum ada terasa layak dan mendesak untuk diperjuangkan. Kemampuan ini membuat tim rela berjalan jauh lebih jauh dari yang mereka pikir sanggup.',
+    paper:'Kouzes & Posner (2017): Inspirational Motivation — pemimpin inspiratif tidak sekadar memiliki visi, tetapi mampu mengartikulasikannya sehingga menjadi milik bersama yang dirasakan oleh setiap anggota tim.',
+    tip:'Visi terkuat bukan yang paling megah — tapi yang paling jelas menjawab pertanyaan: "Siapa yang hidupnya berubah karena ini?"',
+    dev:['Latih "one sentence vision" — bisa kamu jelaskan visimu dalam satu kalimat yang membuat orang ingin ikut?','Pelajari teknik storytelling struktural: Situasi → Komplikasi → Resolusi. Ini adalah bahasa yang menggerakkan orang.','Tonton: Simon Sinek "Start With Why" — mengapa orang membeli alasan, bukan produk.'],
+    figure:'B.J. Habibie, Walt Disney'
+  },
+  A: {
+    id:'A', name:'The Architect', emoji:'🏗', dim:'IS',
+    rarity:13, color:'#34d399', color2:'#10b981',
+    bg:'linear-gradient(160deg,#003320 0%,#001a10 50%,#000a08 100%)',
+    tagline:'"Kamu melihat keretakan di sistem yang semua orang anggap berjalan baik."',
+    desc:'Kamu adalah orang yang paling tidak bisa diam kalau ada proses yang tidak efisien atau asumsi yang belum pernah dipertanyakan. Orang lain melihat "sistem yang berjalan" — kamu melihat "sistem yang masih bisa jauh lebih baik". Ini kadang membuatmu terasa seperti penganggu. Tapi sejarah membuktikan bahwa orang-orang sepertimu adalah yang membuat kemajuan nyata terjadi.',
+    paper:'Sosik et al. (2019): Intellectual Stimulation — pemimpin yang secara aktif mendorong tim untuk mempertanyakan asumsi, mengeksplorasi perspektif baru, dan tidak puas dengan status quo terbukti meningkatkan kreativitas dan resiliensi tim secara signifikan.',
+    tip:'Buat "asumsi inventory" bersama timmu setiap kuartal: hal-hal yang kalian lakukan tapi tidak pernah dipertanyakan kenapa. Hasilnya akan mengejutkan.',
+    dev:['Terapkan norma brainstorming: semua ide disambut sebelum dievaluasi — ini kunci agar orang mau bersuara.','Pelajari Design Thinking atau Jobs-to-be-Done framework sebagai alat untuk mendefinisikan ulang masalah secara sistematis.','Baca: Thinking, Fast and Slow (Daniel Kahneman) — memahami bias kognitif yang membuat kita stuck di cara lama.'],
+    figure:'Satya Nadella, Jeff Bezos'
+  },
+  AN: {
+    id:'AN', name:'The Anchor', emoji:'⚓', dim:'IC',
+    rarity:21, color:'#fbbf24', color2:'#f59e0b',
+    bg:'linear-gradient(160deg,#3d1800 0%,#1e0c00 50%,#0a0400 100%)',
+    tagline:'"Kamu adalah alasan orang bertahan di saat paling berat."',
+    desc:'Kamu benar-benar peduli terhadap orang-orang di sekitarmu — bukan sekadar basa-basi. Kamu peka saat ada yang sedang berjuang, dan kamu hadir untuk mendukung, bukan menghakimi. Yang membuatmu langka adalah ini: kemampuanmu melihat seseorang sebagai manusia penuh, bukan sekadar fungsi dalam sistem. Di dunia yang semakin transaksional, itu adalah bentuk kepemimpinan paling dibutuhkan.',
+    paper:'Lowe & Kroeck (1996): Individual Consideration — pemimpin yang memperlakukan setiap anggota tim sebagai individu dengan kebutuhan unik terbukti memiliki tim dengan tingkat kepuasan, komitmen, dan retensi yang jauh lebih tinggi.',
+    tip:'Bedakan "checking in" dan "checking up". Tanya "gimana kabarnya?" sebelum "sudah selesai?" — urutan ini mengubah segalanya.',
+    dev:['Terapkan 1-on-1 rutin yang agendanya bukan progress update, tapi "apa yang sedang kamu perjuangkan?"','Latih active listening: hadir sepenuhnya, tanpa memikirkan responsmu selagi orang lain berbicara.','Baca: Radical Candor (Kim Scott) — bagaimana peduli secara tulus sekaligus jujur sebagai pemimpin.'],
+    figure:'Sri Mulyani, Jacinda Ardern'
+  },
+
+  /* 6 BLEND (rare) */
+  LEGEND: {
+    id:'LEGEND', name:'The Legend', emoji:'🌌', blend:['II','IM'],
+    rarity:8, color:'#f472b6', color2:'#a78bfa',
+    bg:'linear-gradient(160deg,#2d0060 0%,#400060 40%,#0d0030 100%)',
+    tagline:'"Kamu memiliki moral compass sekaligus kemampuan menginspirasi — kombinasi yang mengubah sejarah."',
+    desc:'Kamu adalah kombinasi yang paling langka: seseorang yang dipegang teguh nilainya sekaligus mampu melukiskan masa depan yang membuat orang ingin bergerak. Ini bukan tentang karisma — ini tentang kepercayaan yang dalam dibangun di atas visi yang jelas. Orang-orang tidak hanya terinspirasi olehmu. Mereka percaya bahwa visi itu mungkin karena kamu yang membawanya.',
+    paper:'Bass & Avolio (1994) + Kouzes & Posner (2017): Kombinasi Idealized Influence dan Inspirational Motivation menciptakan pemimpin yang bukan hanya dihormati, tetapi juga dicintai — fondasi dari transformasi organisasi yang paling bertahan lama.',
+    tip:'Tanggung jawabmu lebih besar dari rata-rata. Pastikan visi yang kamu sampaikan selalu berakar pada nilai yang kamu bisa pertanggungjawabkan.',
+    dev:['Pastikan visi besarmu selalu bisa ditelusuri kembali ke nilai-nilai konkret yang kamu hidupi sehari-hari.','Bangun "legacy thinking": apa yang kamu ingin diingat 10 tahun dari sekarang?','Baca: Leaders Eat Last (Simon Sinek) — kepemimpinan yang memadukan integritas dan inspirasi.'],
+    figure:'Nelson Mandela, Bung Karno'
+  },
+  PHILOSOPHER: {
+    id:'PHILOSOPHER', name:'The Philosopher King', emoji:'🦉', blend:['II','IS'],
+    rarity:6, color:'#a78bfa', color2:'#34d399',
+    bg:'linear-gradient(160deg,#1a0050 0%,#002030 50%,#000010 100%)',
+    tagline:'"Kamu adalah suara yang berani bertanya ketika semua orang sudah sepakat."',
+    desc:'Kamu adalah kombinasi langka dari integritas moral dan keberanian intelektual. Kamu tidak hanya memegang nilai dengan teguh — kamu juga tidak takut mempertanyakan asumsi yang mendasari nilai itu sendiri. Ini membuatmu menjadi pemikir yang paling dipercaya dalam sebuah tim: seseorang yang bisa diandalkan untuk berbicara jujur, bahkan ketika itu tidak nyaman.',
+    paper:'Gabungan Idealized Influence dan Intellectual Stimulation menciptakan profil pemimpin yang dalam riset kepemimpinan disebut sebagai "moral architect" — pemimpin yang membangun sistem berbasis nilai melalui refleksi dan pertanyaan kritis.',
+    tip:'Kemampuan terbesarmu adalah mempertanyakan hal yang orang lain anggap sudah selesai. Jaga keberanian itu.',
+    dev:['Dokumentasikan proses berpikirmu — bukan hanya keputusan, tapi reasoning di baliknya.','Baca: Thinking in Systems (Donella Meadows) — bagaimana melihat pola yang tidak terlihat orang lain.'],
+    figure:'Marcus Aurelius, Pramoedya Ananta Toer'
+  },
+  GUARDIAN: {
+    id:'GUARDIAN', name:'The Guardian', emoji:'🛡', blend:['II','IC'],
+    rarity:12, color:'#f472b6', color2:'#fbbf24',
+    bg:'linear-gradient(160deg,#3d0040 0%,#3d1800 50%,#0a0004 100%)',
+    tagline:'"Orang-orang aman bersamamu — dan itu mengubah cara mereka bekerja."',
+    desc:'Kamu menciptakan lingkungan di mana orang merasa aman untuk jujur, gagal, dan mencoba lagi. Perpaduan integritas dan kepedulian yang dalam membuatmu menjadi pemimpin yang paling dibutuhkan dalam krisis: seseorang yang tidak hanya bisa diandalkan untuk kebenaran, tapi juga untuk kehangatan. Tim yang dipimpin orang sepertimu biasanya punya tingkat psikologis safety tertinggi.',
+    paper:'Penelitian Amy Edmondson tentang psychological safety menunjukkan bahwa tim yang merasa aman bisa membuat kesalahan 2x lebih inovatif. Pemimpin sepertimu adalah fondasi dari kondisi itu.',
+    tip:'Psychological safety dimulai dari dirimu — seberapa sering kamu menunjukkan bahwa kamu juga tidak selalu punya jawaban?',
+    dev:['Pelajari konsep Psychological Safety (Amy Edmondson) dan bagaimana menciptakannya dalam dinamika tim.','Baca: The Culture Code (Daniel Coyle) — bagaimana tim terbaik dunia membangun kepercayaan.'],
+    figure:'Desmond Tutu, Sri Mulyani'
+  },
+  DISRUPTOR: {
+    id:'DISRUPTOR', name:'The Visionary Disruptor', emoji:'⚡', blend:['IM','IS'],
+    rarity:9, color:'#60a5fa', color2:'#34d399',
+    bg:'linear-gradient(160deg,#001a50 0%,#001a28 50%,#000810 100%)',
+    tagline:'"Kamu tidak hanya melihat masa depan — kamu membangun jalan menuju sana."',
+    desc:'Kamu adalah kombinasi yang paling berbahaya bagi status quo: seseorang yang punya visi jelas tentang apa yang seharusnya ada, sekaligus kemampuan intelektual untuk merancang jalan menuju ke sana. Kamu tidak hanya bermimpi tentang perubahan — kamu bisa mendisain sistemnya. Ini adalah profil yang menghasilkan founder, inovator, dan pembuat perubahan struktural.',
+    paper:'Gabungan Inspirational Motivation dan Intellectual Stimulation berkorelasi kuat dengan kepemimpinan inovatif (Sosik et al., 2019) — kemampuan untuk mendorong kreativitas sekaligus memberikan arah yang menginspirasi.',
+    tip:'Tantanganmu bukan ide — kamu punya banyak. Tantanganmu adalah membuat orang lain percaya bahwa ide itu feasible sebelum buktinya ada.',
+    dev:['Pelajari cara memvalidasi ide secara cepat dan murah sebelum meyakinkan seluruh tim.','Baca: Zero to One (Peter Thiel) — bagaimana pemikiran radikal menghasilkan inovasi nyata.'],
+    figure:'B.J. Habibie, Elon Musk'
+  },
+  EMPATH: {
+    id:'EMPATH', name:'The Soul Leader', emoji:'💫', blend:['IM','IC'],
+    rarity:11, color:'#60a5fa', color2:'#fbbf24',
+    bg:'linear-gradient(160deg,#001840 0%,#1e0c00 50%,#000508 100%)',
+    tagline:'"Kamu tahu cara membuat orang merasa bahwa mimpi besar itu untuk mereka juga."',
+    desc:'Kamu punya kemampuan langka: visi yang menginspirasi, disampaikan dengan cara yang membuat setiap orang merasa bahwa mereka adalah bagian penting dari cerita itu. Kamu tidak hanya memimpin menuju tujuan — kamu memastikan tidak ada yang tertinggal dalam perjalanan. Tim yang dipimpin oleh orang sepertimu biasanya punya keterlibatan emosional tertinggi terhadap misi.',
+    paper:'Kombinasi Inspirational Motivation dan Individual Consideration menghasilkan pemimpin yang mampu menciptakan visi inklusif — di mana setiap individu merasa menjadi bagian dari perubahan, bukan sekadar instrumen (Kouzes & Posner, 2017).',
+    tip:'Pastikan visimu cukup besar untuk menggerakkan banyak orang, tapi cukup personal untuk dirasakan satu orang.',
+    dev:['Latih "personalizing the vision" — bagaimana kamu bisa membuat visi besar terasa relevan untuk individu dengan tujuan berbeda.','Baca: Multipliers (Liz Wiseman) — bagaimana pemimpin terbaik melipatgandakan kemampuan orang di sekitarnya.'],
+    figure:'Jacinda Ardern, Dalai Lama'
+  },
+  QUIET_REV: {
+    id:'QUIET_REV', name:'The Quiet Revolution', emoji:'🌊', blend:['IS','IC'],
+    rarity:7, color:'#34d399', color2:'#fbbf24',
+    bg:'linear-gradient(160deg,#001a14 0%,#1a0a00 50%,#000804 100%)',
+    tagline:'"Kamu mengubah orang satu per satu — dan itulah cara perubahan yang paling tahan lama."',
+    desc:'Kamu adalah salah satu tipe pemimpin paling langka dan paling underrated. Kamu menggabungkan kemampuan mempertanyakan cara kerja yang ada dengan kepedulian yang dalam terhadap setiap individu yang terlibat. Hasilnya: perubahan yang terjadi bukan karena mandat, tapi karena orang benar-benar paham dan peduli. Tipe kepemimpinan ini menghasilkan dampak yang jauh lebih bertahan lama.',
+    paper:'Gabungan Intellectual Stimulation dan Individual Consideration — dalam riset kepemimpinan transformatif, ini berkorelasi dengan pembangunan kapasitas tim yang paling berkelanjutan (Piccolo & Colquitt, 2006; Lowe & Kroeck, 1996).',
+    tip:'Kamu mungkin tidak terlihat seperti "pemimpin yang mencolok" — tapi tim yang pernah bekerja denganmu tidak akan pernah lupa.',
+    dev:['Dokumentasikan pertumbuhan setiap orang yang pernah kamu mentori — itu adalah legacy-mu yang paling nyata.','Baca: Humble Inquiry (Edgar Schein) — seni bertanya yang membangun kapasitas orang lain.'],
+    figure:'Ada Lovelace, Ki Hajar Dewantara'
+  }
+};
+
+var MATURITY = [
+  {min:0,max:44,level:'Emerging Leader',stars:1,
+   desc:'Kamu sedang membangun fondasi. Ini adalah fase paling kritis — saat di mana nilai-nilai kepemimpinan mulai terbentuk. Banyak pemimpin besar menghabiskan waktu paling lama di fase ini.'},
+  {min:45,max:59,level:'Developing Leader',stars:2,
+   desc:'Beberapa dimensi kepemimpinanmu mulai terlihat dan dirasakan orang lain. Kamu sedang menemukan voice-mu sebagai pemimpin — terus eksplorasi mana yang paling resonan dengan siapa kamu sebenarnya.'},
+  {min:60,max:74,level:'Growing Leader',stars:3,
+   desc:'Signature strength-mu sudah mulai terasa oleh tim di sekitarmu. Saatnya mulai memimpin dengan lebih intentional dan mulai memikirkan bagaimana kamu bisa mengembangkan pemimpin lain.'},
+  {min:75,max:88,level:'Established Leader',stars:4,
+   desc:'Kamu menunjukkan kepemimpinan transformatif yang konsisten. Tantangan berikutnya: bagaimana kamu bisa scale impact-mu — membangun sistem dan pemimpin lain yang bisa membawa visimu lebih jauh?'},
+  {min:89,max:100,level:'Transformative Leader',stars:5,
+   desc:'Kamu berada di puncak spektrum kepemimpinan transformatif. Fokusmu sekarang seharusnya bukan lagi pada dirimu sendiri, tapi pada legacy: sistem, budaya, dan pemimpin berikutnya yang akan kamu tinggalkan.'}
+];
+
+/* ══════════════════════════════════════
+   QUESTIONS — 20 items, includes reverse-scored
+   s: score (1=low, 5=high leadership behavior)
+══════════════════════════════════════ */
+var QS = [
+  /* IDEALIZED INFLUENCE */
+  {d:'II',
+   sc:'Kamu tahu ada cara cepat menyelesaikan masalah yang tidak akan ada yang tahu — dan itu akan menghemat banyak waktu.',
+   q:'Apa yang paling jujur menggambarkan kamu dalam situasi ini?',
+   o:[{t:'Ambil jalannya — efisiensi lebih penting dari prosedur',s:1},
+      {t:'Ambil jalannya, tapi merasa sedikit tidak nyaman',s:2},
+      {t:'Timbang dulu: apakah dampak jangka panjangnya worth it?',s:3},
+      {t:'Pilih cara yang benar meski lebih lama dan lebih melelahkan',s:5}]},
+
+  {d:'II',
+   sc:'Tim kamu baru saja mengalami kegagalan besar di depan semua pemangku kepentingan.',
+   q:'Apa yang kamu lakukan pertama kali?',
+   o:[{t:'Jelaskan faktor-faktor eksternal yang berkontribusi pada kegagalan ini',s:2},
+      {t:'Identifikasi siapa yang paling bertanggung jawab secara internal',s:1},
+      {t:'Ambil tanggung jawab di depan semua pihak, lalu selesaikan secara internal',s:5},
+      {t:'Minta maaf atas nama tim tanpa menunjuk siapapun',s:4}]},
+
+  /* REVERSE: skor tinggi = TIDAK setuju dengan pernyataan */
+  {d:'II',
+   q:'Pernyataan: "Dalam situasi terdesak, hasil yang baik bisa membenarkan cara yang kurang ideal." Seberapa kamu setuju?',
+   o:[{t:'Sangat setuju — pragmatisme adalah bagian dari kepemimpinan nyata',s:1},
+      {t:'Cenderung setuju, sangat bergantung pada situasinya',s:2},
+      {t:'Cenderung tidak setuju — ada batas yang tidak boleh dilanggar',s:4},
+      {t:'Tidak setuju sama sekali — integritas bukan toggle switch',s:5}]},
+
+  {d:'II',
+   sc:'Rekan satu tim membuat kesalahan yang cukup serius dan hampir tidak ketahuan. Hanya kamu yang tahu.',
+   q:'Apa yang kamu lakukan?',
+   o:[{t:'Diam — bukan urusanmu untuk ikut campur',s:1},
+      {t:'Singgung secara tidak langsung agar dia bisa refleksi sendiri',s:2},
+      {t:'Ajak dia bicara empat mata tentang apa yang terjadi',s:4},
+      {t:'Bantu dia untuk jujur dan menawarkan dukungan dalam prosesnya',s:5}]},
+
+  /* REVERSE */
+  {d:'II',
+   q:'Pernyataan: "Menjaga image profesional yang kuat lebih penting dari bersikap jujur tentang kelemahan diri sendiri sebagai pemimpin."',
+   o:[{t:'Sangat setuju — pemimpin harus terlihat kompeten',s:1},
+      {t:'Cenderung setuju, terutama di hadapan tim',s:2},
+      {t:'Cenderung tidak setuju — kerentanan membangun kepercayaan',s:4},
+      {t:'Tidak setuju — kejujuran tentang kelemahan adalah tanda kepemimpinan matang',s:5}]},
+
+  /* INSPIRATIONAL MOTIVATION */
+  {d:'IM',
+   sc:'Kamu diminta berbicara di depan tim yang sedang kehilangan arah dan semangat. Tidak ada waktu untuk menyiapkan slide atau data.',
+   q:'Apa yang paling alami kamu lakukan?',
+   o:[{t:'Minta waktu 30 menit untuk menyiapkan materi terlebih dahulu',s:2},
+      {t:'Sampaikan fakta-fakta situasi saat ini secara apa adanya',s:3},
+      {t:'Ceritakan sebuah kisah tentang mengapa semua ini penting',s:5},
+      {t:'Ajak tim berdiskusi: apa yang paling mereka butuhkan saat ini?',s:4}]},
+
+  {d:'IM',
+   q:'Kamu punya ide besar yang masih mentah dan belum sempurna. Kamu…',
+   o:[{t:'Tunggu sampai ide itu benar-benar matang sebelum dibagikan',s:2},
+      {t:'Tulis secara lengkap dulu baru presentasikan',s:3},
+      {t:'Test ke satu atau dua orang paling dulu',s:4},
+      {t:'Bagikan dalam bentuk mentah dan ajak tim membangunnya bersama-sama',s:5}]},
+
+  /* REVERSE */
+  {d:'IM',
+   q:'Pernyataan: "Terlalu banyak bicara soal visi dan dampak besar justru membuat tim kehilangan fokus pada hal-hal yang praktis."',
+   o:[{t:'Sangat setuju — tim butuh target konkret, bukan pidato inspirasi',s:1},
+      {t:'Cenderung setuju — keseimbangan lebih penting',s:2},
+      {t:'Cenderung tidak setuju — visi adalah kompas jangka panjang yang dibutuhkan',s:4},
+      {t:'Tidak setuju — tanpa visi, target konkret pun kehilangan maknanya',s:5}]},
+
+  {d:'IM',
+   sc:'Anggota tim yang biasanya bersemangat tiba-tiba bilang: "Aku sudah tidak tahu kenapa kita masih mengerjakan ini."',
+   q:'Respons pertamamu?',
+   o:[{t:'Jelaskan kembali jobdesc dan ekspektasi mereka secara jelas',s:1},
+      {t:'Beri target baru yang lebih terukur dan konkret',s:3},
+      {t:'Tanya lebih dalam: apa yang membuat mereka merasa seperti itu',s:4},
+      {t:'Ingatkan kembali tujuan besar dan siapa yang akan merasakan dampaknya',s:5}]},
+
+  /* REVERSE */
+  {d:'IM',
+   q:'Pernyataan: "Data dan angka selalu lebih persuasif dari cerita dalam meyakinkan tim untuk bergerak."',
+   o:[{t:'Sangat setuju — fakta lebih bisa dipercaya dari narasi',s:1},
+      {t:'Cenderung setuju — angka memberikan kepastian',s:2},
+      {t:'Cenderung tidak setuju — manusia bergerak karena narasi',s:4},
+      {t:'Tidak setuju — data tanpa cerita tidak menggerakkan siapapun',s:5}]},
+
+  /* INTELLECTUAL STIMULATION */
+  {d:'IS',
+   sc:'Cara kerja tim sudah berjalan 2 tahun lebih. Hasilnya konsisten, tapi pertumbuhannya datar.',
+   q:'Sikapmu paling mungkin yang mana?',
+   o:[{t:'Pertahankan — konsistensi lebih aman dari risiko yang tidak perlu',s:1},
+      {t:'Riset diam-diam tentang pendekatan alternatif tanpa mengganggu yang ada',s:3},
+      {t:'Usulkan pilot kecil paralel untuk menguji metode baru',s:4},
+      {t:'Ajak tim mendiskusikan ulang dari nol: apakah cara ini masih relevan?',s:5}]},
+
+  {d:'IS',
+   sc:'Ada anggota tim yang terus mengajukan pertanyaan "kenapa" bahkan setelah keputusan sudah dibuat bersama.',
+   q:'Reaksimu?',
+   o:[{t:'Frustrasi — keputusan sudah dibuat, saatnya eksekusi',s:1},
+      {t:'Jelaskan reasoning-nya sekali lagi dengan sabar',s:3},
+      {t:'Apresiasi pertanyaannya dan jadikan bahan refleksi bersama',s:4},
+      {t:'Anggap ini aset, bukan gangguan — dan buka ruang untuk terus mempertanyakan',s:5}]},
+
+  /* REVERSE */
+  {d:'IS',
+   q:'Pernyataan: "Terlalu banyak mempertanyakan cara kerja yang sudah ada justru membuang energi dan memperlambat tim."',
+   o:[{t:'Sangat setuju — fokus lebih penting dari refleksi berlebihan',s:1},
+      {t:'Cenderung setuju dalam banyak situasi',s:2},
+      {t:'Cenderung tidak setuju — pertanyaan adalah mesin inovasi',s:4},
+      {t:'Tidak setuju sama sekali — berhenti bertanya adalah awal dari kemunduran',s:5}]},
+
+  {d:'IS',
+   sc:'Tim sudah berminggu-minggu stuck di masalah yang sama dan belum menemukan jalan keluar.',
+   q:'Pendekatanmu?',
+   o:[{t:'Eksekusi solusi paling logis yang ada — terlalu banyak analisis berbahaya',s:2},
+      {t:'Cari referensi dari tim lain yang pernah menghadapi situasi serupa',s:3},
+      {t:'Pecah masalah besar menjadi komponen kecil yang lebih manageable',s:4},
+      {t:'Pertanyakan ulang definisi masalahnya — mungkin yang salah bukan solusinya',s:5}]},
+
+  /* REVERSE */
+  {d:'IS',
+   q:'Pernyataan: "Lebih baik jawaban yang cepat dan cukup baik daripada menunggu solusi yang lebih sempurna."',
+   o:[{t:'Sangat setuju — done is better than perfect',s:2},
+      {t:'Cenderung setuju dalam kebanyakan situasi',s:3},
+      {t:'Cenderung tidak setuju — eksplorasi lebih dalam sering menghasilkan terobosan',s:4},
+      {t:'Tidak setuju — proses berpikir yang mendalam adalah investasi, bukan pemborosan',s:5}]},
+
+  /* INDIVIDUAL CONSIDERATION */
+  {d:'IC',
+   sc:'Anggota tim terbaikmu tiba-tiba performanya turun drastis dalam beberapa minggu terakhir.',
+   q:'Langkah pertamamu?',
+   o:[{t:'Tegur langsung agar ada perbaikan segera',s:1},
+      {t:'Pantau lebih ketat untuk melihat apakah ada pola',s:2},
+      {t:'Ajak bicara empat mata — tanya kabarnya dulu, bukan soal performa',s:5},
+      {t:'Distribusikan sebagian tugasnya dulu agar tidak mengganggu tim',s:2}]},
+
+  {d:'IC',
+   sc:'Kamu tahu ada anggota tim yang merasa kontribusinya tidak terlihat — tapi dia tidak pernah mengatakannya.',
+   q:'Apa yang kamu lakukan?',
+   o:[{t:'Tunggu sampai dia sendiri yang membicarakannya',s:1},
+      {t:'Beri dia proyek yang lebih visible agar kontribusinya terlihat',s:3},
+      {t:'Secara khusus sebut kontribusinya di forum tim',s:4},
+      {t:'Ajak bicara empat mata, validasi apa yang dia rasakan sebelum menawarkan solusi',s:5}]},
+
+  /* REVERSE */
+  {d:'IC',
+   q:'Pernyataan: "Terlalu dekat secara personal dengan anggota tim bisa mengurangi efektivitas dan kewibawaan kepemimpinan."',
+   o:[{t:'Sangat setuju — batas profesional itu penting untuk dijaga',s:1},
+      {t:'Cenderung setuju — ada risiko bias yang perlu dikelola',s:2},
+      {t:'Cenderung tidak setuju — kedekatan yang tulus justru memperkuat kepemimpinan',s:4},
+      {t:'Tidak setuju — trust yang dalam adalah fondasi kepemimpinan yang efektif',s:5}]},
+
+  {d:'IC',
+   sc:'Ada anggota tim yang jauh lebih ahli darimu di bidang tertentu.',
+   q:'Bagaimana sikapmu?',
+   o:[{t:'Hati-hati — ini bisa menjadi tantangan bagi otoritasmu',s:1},
+      {t:'Biarkan dia bekerja dengan caranya sendiri tanpa banyak interaksi',s:2},
+      {t:'Dorong dia mengambil peran yang lebih besar sesuai keahliannya',s:4},
+      {t:'Aktif belajar darinya sambil memastikan kontribusinya diakui secara layak',s:5}]},
+
+  /* REVERSE */
+  {d:'IC',
+   q:'Pernyataan: "Sebagai pemimpin, prioritas utama selalu pada hasil — perasaan anggota tim adalah urusan sekunder."',
+   o:[{t:'Sangat setuju — tim ada untuk mencapai target',s:1},
+      {t:'Cenderung setuju dalam situasi tekanan tinggi',s:2},
+      {t:'Cenderung tidak setuju — tim yang merasa dilihat bekerja lebih baik',s:4},
+      {t:'Tidak setuju — pemimpin yang mengabaikan manusia di balik hasil akhirnya akan menggerus segalanya',s:5}]}
+];
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+var cur=0, ans=Array(QS.length).fill(null), picked=null;
+var user={name:'',role:'',city:''};
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function goTo(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show');});
+  document.getElementById(id).classList.add('show');
+  window.scrollTo(0,0);
+}
+
+/* ══════════════════════════════════════
+   INTRO
+══════════════════════════════════════ */
+document.getElementById('btnStart').addEventListener('click',function(){goTo('demo');});
+
+/* ══════════════════════════════════════
+   DEMO
+══════════════════════════════════════ */
+function startQuiz(){
+  cur=0; ans=Array(QS.length).fill(null); picked=null;
+  goTo('quiz'); renderQ();
+}
+document.getElementById('btnDemo').addEventListener('click',function(){
+  user.name=document.getElementById('dName').value.trim();
+  user.role=document.getElementById('dRole').value;
+  user.city=document.getElementById('dCity').value.trim();
+  startQuiz();
+});
+document.getElementById('btnSkip').addEventListener('click',startQuiz);
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+function renderQ(){
+  var q=QS[cur]; picked=null;
+  var pct=Math.round(cur/QS.length*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('qcounter').textContent=(cur+1)+' / '+QS.length;
+  document.getElementById('qpct').textContent=pct+'%';
+
+  var sc=document.getElementById('sccard');
+  if(q.sc){sc.style.display='block';document.getElementById('sctxt').textContent=q.sc;}
+  else{sc.style.display='none';}
+  document.getElementById('qtxt').textContent=q.q;
+
+  var done=ans.filter(function(a){return a!==null;}).length;
+  document.getElementById('qanswered').textContent=done+' / '+QS.length+' dijawab';
+
+  var bn=document.getElementById('btnNext');
+  bn.textContent=cur<QS.length-1?'Lanjut →':'Lihat Hasilku 🎉';
+  bn.classList.remove('on');
+
+  var optsEl=document.getElementById('opts');
+  optsEl.innerHTML='';
+  q.o.forEach(function(opt){
+    var btn=document.createElement('button');
+    btn.className='opt';
+    btn.textContent=opt.t;
+    btn.addEventListener('click',function(){
+      optsEl.querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel');});
+      btn.classList.add('sel');
+      picked=opt.s;
+      document.getElementById('btnNext').classList.add('on');
+    });
+    optsEl.appendChild(btn);
+  });
+
+  var qb=document.querySelector('.qbody');
+  if(qb) qb.scrollTop=0;
+}
+
+document.getElementById('btnNext').addEventListener('click',function(){
+  if(picked===null) return;
+  ans[cur]=picked;
+  if(cur<QS.length-1){cur++;renderQ();}
+  else{runLoading();}
+});
+
+/* ══════════════════════════════════════
+   LOADING REVEAL
+══════════════════════════════════════ */
+function runLoading(){
+  goTo('loading');
+  var steps=[
+    {icon:'📊',txt:'Menganalisis '+QS.length+' jawaban kamu...'},
+    {icon:'🧬',txt:'Menghitung profil DNA kepemimpinanmu...'},
+    {icon:'🔍',txt:'Mencocokkan dengan 10 archetype...'},
+    {icon:'📈',txt:'Mengukur tingkat kematangan kepemimpinan...'},
+    {icon:'✨',txt:'Menyiapkan hasilmu...'}
+  ];
+  var cont=document.getElementById('loadingSteps');
+  cont.innerHTML='';
+  var els=steps.map(function(s){
+    var div=document.createElement('div');
+    div.className='loading-step';
+    div.innerHTML='<span class="step-dot"></span><span class="step-icon">'+s.icon+'</span>'+s.txt;
+    cont.appendChild(div);
+    return div;
+  });
+
+  var i=0;
+  function next(){
+    if(i<els.length){
+      els[i].classList.add('done');
+      i++;
+      setTimeout(next, 500);
+    } else {
+      setTimeout(function(){buildResults();}, 600);
+    }
+  }
+  setTimeout(next, 400);
+}
+
+/* ══════════════════════════════════════
+   RESULTS ENGINE
+══════════════════════════════════════ */
+function buildResults(){
+  /* 1. Calculate scores */
+  var sc={II:0,IM:0,IS:0,IC:0};
+  QS.forEach(function(q,i){sc[q.d]+=(ans[i]||0);});
+
+  var maxPerDim=QS.filter(function(q){return q.d==='II';}).length*5; // 5 questions × 5
+  var pct=function(k){return Math.round(sc[k]/maxPerDim*100);};
+  var pcts={II:pct('II'),IM:pct('IM'),IS:pct('IS'),IC:pct('IC')};
+
+  /* 2. Determine archetype */
+  var dimMap={II:'NS',IM:'V',IS:'A',IC:'AN'};
+  var sorted=Object.keys(pcts).sort(function(a,b){return pcts[b]-pcts[a];});
+  var top=sorted[0], second=sorted[1];
+  var gap=pcts[top]-pcts[second];
+
+  var archetype;
+  if(gap<=15){
+    /* Blend */
+    var blendKey=[dimMap[top],dimMap[second]].sort().join('_');
+    var blendMap={
+      'NS_V':'LEGEND','NS_A':'PHILOSOPHER','AN_NS':'GUARDIAN',
+      'A_V':'DISRUPTOR','IM_V':undefined,'V_AN':'EMPATH',
+      'A_AN':'QUIET_REV'
+    };
+    /* Recompute with dim IDs */
+    var d1=top,d2=second;
+    var pairs={
+      'II_IM':'LEGEND','II_IS':'PHILOSOPHER','II_IC':'GUARDIAN',
+      'IM_IS':'DISRUPTOR','IM_IC':'EMPATH','IS_IC':'QUIET_REV'
+    };
+    var pairKey=[d1,d2].sort().join('_');
+    archetype=ARCH[pairs[pairKey]] || ARCH[dimMap[top]];
+  } else {
+    archetype=ARCH[dimMap[top]];
+  }
+
+  /* 3. Maturity */
+  var avg=Math.round((pcts.II+pcts.IM+pcts.IS+pcts.IC)/4);
+  var maturity=MATURITY.filter(function(m){return avg>=m.min&&avg<=m.max;})[0]||MATURITY[MATURITY.length-1];
+
+  /* 4. Context note */
+  var ctx='';
+  if(user.role==='pelajar') ctx='Sebagai pelajar/mahasiswa, dimensi ini sangat berharga untuk kepemimpinan di organisasi kampus dan akan terus tumbuh seiring pengalaman.';
+  else if(user.role==='fresh') ctx='Di tahap awal karier, ini adalah aset yang membedakanmu dari rekan-rekan lain yang punya latar belakang serupa.';
+  else if(user.role==='pro_early') ctx='Di 1–3 tahun pertama karier, membangun dimensi ini secara konsisten akan membuka pintu yang tidak terduga.';
+  else if(user.role==='manager') ctx='Sebagai manajer, ini adalah fondasi dari kepemimpinan yang menghasilkan dampak melampaui dirimu sendiri.';
+  else if(user.role==='founder') ctx='Sebagai pendiri, ini adalah kualitas yang menentukan apakah orang-orang terbaik akan mau berjalan bersamamu dalam jangka panjang.';
+
+  /* 5. Build UI */
+  // Hero
+  var hero=document.getElementById('resHero');
+  hero.style.background=archetype.bg;
+
+  var stars='★'.repeat(maturity.stars)+'☆'.repeat(5-maturity.stars);
+  var greeting=user.name?'Hei, '+user.name+'! ':'';
+
+  hero.innerHTML=
+    '<div class="rarity-pill" style="color:'+archetype.color+';border-color:'+archetype.color+'44">'
+    +'🔮 Hanya '+archetype.rarity+'% orang memiliki tipe ini'
+    +'</div>'
+    +'<div class="archetype-name">'+archetype.name+'</div>'
+    +'<div class="archetype-title" style="background:linear-gradient(135deg,'+archetype.color+','+archetype.color2+',#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">'
+    +archetype.emoji
+    +'</div>'
+    +'<div class="archetype-name" style="font-size:clamp(15px,4.5vw,22px);font-family:Syne,sans-serif;font-weight:800;-webkit-text-fill-color:#fff;letter-spacing:-1px">'+archetype.name+'</div>'
+    +'<div class="archetype-tagline">'+archetype.tagline+'</div>'
+    +'<div class="maturity-row">'
+    +'<div class="maturity-badge">'
+    +'<span class="mb-label">Level</span>'
+    +'<span class="mb-val">'+maturity.level+'</span>'
+    +'<span style="color:'+archetype.color+'">'+stars+'</span>'
+    +'</div>'
+    +'</div>';
+
+  /* Body */
+  var body=document.getElementById('resBody');
+
+  /* Score bars */
+  var dimNames={II:'Idealized Influence',IM:'Inspirational Motivation',IS:'Intellectual Stimulation',IC:'Individual Consideration'};
+  var dimColors={II:'#f472b6',IM:'#60a5fa',IS:'#34d399',IC:'#fbbf24'};
+  var dimLabels={II:'Integritas & Keteladanan',IM:'Visi & Inspirasi',IS:'Inovasi & Berpikir Kritis',IC:'Kepedulian Individual'};
+
+  var scHTML=sorted.map(function(k){
+    var p=pcts[k];
+    var quality=p>=75?'Kekuatan Utama':p>=60?'Berkembang Baik':p>=45?'Dalam Proses':'Perlu Perhatian';
+    return '<div class="score-item">'
+      +'<div class="score-header">'
+      +'<span class="score-name" style="color:'+dimColors[k]+'">'+dimNames[k]+'</span>'
+      +'<span class="score-pct" style="color:'+dimColors[k]+'">'+p+'%</span>'
+      +'</div>'
+      +'<div class="bar-bg"><div class="bar-fill" data-w="'+p+'" style="background:linear-gradient(90deg,'+dimColors[k]+'88,'+dimColors[k]+')"></div></div>'
+      +'<div class="score-label">'+dimLabels[k]+' · '+quality+'</div>'
+      +'</div>';
+  }).join('');
+
+  /* Dev recs */
+  var devHTML=sorted.map(function(k){
+    var d=DIM[k];
+    var p=pcts[k];
+    var phase=p>=75?'Pertahankan & Scale Up':p>=60?'Asah Lebih Lanjut':p>=45?'Bangun Fondasi':'Mulai dari Sini';
+    if(!d) return '';
+    return '<div class="dev-item" style="border-color:'+dimColors[k]+';color:'+dimColors[k]+'">'
+      +'<div class="dev-title">'+dimNames[k]+' · '+p+'% · '+phase+'</div>'
+      +'<div class="dev-body">'+d.dev.map(function(r){return '• '+r;}).join('<br><br>')+'</div>'
+      +'</div>';
+  }).join('');
+
+  /* Context */
+  var ctxHtml=ctx?'<p style="font-size:13px;color:rgba(255,255,255,.45);font-style:italic;margin-top:12px;line-height:1.7">💡 '+ctx+'</p>':'';
+
+  body.innerHTML=
+
+    /* Main archetype card */
+    '<div class="reveal-card" style="background:'+archetype.bg+';animation-delay:.2s">'
+    +'<div class="rc-eyebrow" style="color:'+archetype.color+'">✦ ARCHETYPE PROFILE</div>'
+    +'<div class="rc-heading">'+archetype.name+' — Siapa Kamu Sebagai Pemimpin</div>'
+    +'<div class="rc-body">'+archetype.desc+'</div>'
+    +ctxHtml
+    +'<div class="rc-paper">📄 '+archetype.paper+'</div>'
+    +'<div class="rc-body" style="margin-top:14px;font-size:14px;opacity:.7">💬 '+archetype.tip+'</div>'
+    +'<div class="rc-body" style="margin-top:12px;font-size:13px;opacity:.5">Pemimpin dengan profil serupa: '+archetype.figure+'</div>'
+    +'</div>'
+
+    /* Maturity */
+    +'<div class="info-card" style="animation-delay:.4s">'
+    +'<div class="ic-title">🧭 Tingkat Kematangan Kepemimpinan Transformatifmu</div>'
+    +'<div style="font-size:26px;font-family:Syne,sans-serif;font-weight:800;color:'+archetype.color+';margin-bottom:8px">'+maturity.level+' ('+avg+'%)</div>'
+    +'<div class="ic-body">'+maturity.desc+'</div>'
+    +'</div>'
+
+    /* Scores */
+    +'<div class="info-card" style="animation-delay:.5s">'
+    +'<div class="ic-title">📊 Profil 4 Dimensi Kepemimpinanmu</div>'
+    +scHTML
+    +'</div>'
+
+    /* Dev recs */
+    +'<div class="info-card" style="animation-delay:.6s">'
+    +'<div class="ic-title">🚀 Rencana Pengembangan Personal</div>'
+    +'<div class="ic-body" style="margin-bottom:16px">Berdasarkan profilmu, berikut rekomendasi yang paling relevan untuk kamu — diprioritaskan dari yang paling perlu diperhatikan.</div>'
+    +devHTML
+    +'</div>'
+
+    /* About */
+    +'<div class="info-card" style="animation-delay:.7s">'
+    +'<div class="ic-title">📚 Tentang Assessment Ini</div>'
+    +'<div class="ic-body">Assessment ini dirancang menggunakan framework <strong>Multifactor Leadership Questionnaire (MLQ)</strong> dari Bass & Avolio (1994) yang mengukur 4 dimensi Transformational Leadership. Metodologi berbasis skenario dipilih karena Piccolo & Colquitt (2006) membuktikan bahwa situational assessment menghasilkan validitas prediktif yang lebih tinggi dibanding self-report langsung. Termasuk reverse-scored items untuk meminimalisir social desirability bias.</div>'
+    +'<div class="refs-section">'
+    +'<div class="refs-label">Referensi Akademis</div>'
+    +'<div class="ref-item">• Bass, B. M., &amp; Avolio, B. J. (1994). <em>Improving organizational effectiveness through transformational leadership.</em> Sage.</div>'
+    +'<div class="ref-item">• Kouzes, J. M., &amp; Posner, B. Z. (2017). <em>The Leadership Challenge</em> (6th ed.). Wiley.</div>'
+    +'<div class="ref-item">• Sosik, J. J., et al. (2019). Leadership behaviors, organizational identity, and employee creativity. <em>Journal of Organizational Behavior.</em></div>'
+    +'<div class="ref-item">• Piccolo, R. F., &amp; Colquitt, J. A. (2006). Transformational leadership and job behaviors. <em>Academy of Management Journal, 49</em>(2), 327–340.</div>'
+    +'<div class="ref-item">• Lowe, K. B., &amp; Kroeck, K. G. (1996). Effectiveness correlates of transformational leadership. <em>Leadership Quarterly, 7</em>(3), 385–425.</div>'
+    +'</div></div>'
+
+    /* Share */
+    +'<div class="share-card" style="animation-delay:.8s">'
+    +'<div class="share-title">📸 Bagikan ke Instagram Story</div>'
+    +'<div class="share-desc">Generate kartu hasilmu — designed untuk di-share. Cukup screenshot atau download.</div>'
+    +'<div class="share-btns">'
+    +'<button class="share-btn primary" id="btnGen">✦ Buat Story Card</button>'
+    +'<button class="share-btn" id="btnDl" style="display:none">⬇ Download PNG</button>'
+    +'</div>'
+    +'<canvas class="preview-canvas" id="prevCanvas"></canvas>'
+    +'</div>'
+
+    +'<button class="btn-restart" id="btnRestart">↩ Ulangi Assessment</button>';
+
+  goTo('results');
+
+  /* Animate bars */
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.querySelectorAll('.bar-fill[data-w]').forEach(function(b){
+        b.style.width=b.getAttribute('data-w')+'%';
+      });
+    },200);
+  });
+
+  document.getElementById('btnRestart').addEventListener('click',function(){goTo('intro');});
+  document.getElementById('btnGen').addEventListener('click',function(){
+    generateCard(archetype,pcts,sorted,maturity,avg,user.name,dimColors,dimNames);
+  });
+
+  // Store for canvas
+  window._resultData={archetype:archetype,pcts:pcts,sorted:sorted,maturity:maturity,avg:avg};
+}
+
+/* DIM lookup for dev recs */
+var DIM={
+  II:{dev:['Latih "nilai tes": sebelum setiap keputusan besar, tanya — apakah ini mencerminkan nilai yang ingin kamu diingat?','Minta feedback 360° dari orang yang paling sering melihatmu dalam tekanan — mereka tahu versi aslimu.','Baca: The Speed of Trust (Stephen Covey) — kepercayaan dibangun melalui perilaku, bukan kata-kata.']},
+  IM:{dev:['Latih "one sentence vision" — bisakah kamu jelaskan tujuan besarmu dalam satu kalimat yang membuat orang ingin ikut?','Pelajari storytelling struktural: Situasi → Komplikasi → Resolusi. Ini bahasa yang menggerakkan manusia.','Tonton: Simon Sinek "Start With Why" — mengapa orang membeli alasan, bukan produk atau instruksi.']},
+  IS:{dev:['Terapkan norma brainstorming: semua ide disambut sebelum dievaluasi — ini kunci agar orang mau bersuara.','Pelajari Design Thinking atau Jobs-to-be-Done untuk mendefinisikan ulang masalah secara sistematis.','Baca: Thinking, Fast and Slow (Daniel Kahneman) — memahami bias kognitif yang membuat kita terjebak di cara lama.']},
+  IC:{dev:['Terapkan 1-on-1 rutin yang agendanya bukan progress update, tapi: apa yang sedang kamu perjuangkan?','Latih active listening: hadir sepenuhnya, tanpa memikirkan responsmu selagi orang lain berbicara.','Baca: Radical Candor (Kim Scott) — bagaimana peduli secara tulus sekaligus jujur sebagai pemimpin.']}
+};
+
+/* ══════════════════════════════════════
+   STORY CARD GENERATOR
+══════════════════════════════════════ */
+function generateCard(arch,pcts,sorted,maturity,avg,name,dimColors,dimNames){
+  var C=document.getElementById('storyCanvas');
+  var ctx=C.getContext('2d');
+  var W=1080,H=1920;
+  C.width=W; C.height=H;
+
+  /* BG */
+  var bg=ctx.createLinearGradient(0,0,W,H);
+  var c=arch.color, c2=arch.color2||arch.color;
+  var rgb=hexRGB(c);
+  bg.addColorStop(0,'#080810');
+  bg.addColorStop(.5,'rgb('+(rgb.r*.3|0)+','+(rgb.g*.2|0)+','+(rgb.b*.4|0)+')');
+  bg.addColorStop(1,'#080810');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  /* Glow */
+  var g1=ctx.createRadialGradient(W*.8,H*.08,0,W*.8,H*.08,800);
+  g1.addColorStop(0,hexA(c,.35)); g1.addColorStop(1,'transparent');
+  ctx.fillStyle=g1; ctx.fillRect(0,0,W,H);
+  var g2=ctx.createRadialGradient(W*.1,H*.85,0,W*.1,H*.85,600);
+  g2.addColorStop(0,hexA(c2,.2)); g2.addColorStop(1,'transparent');
+  ctx.fillStyle=g2; ctx.fillRect(0,0,W,H);
+
+  /* Brand pill top */
+  ctx.save();
+  ctx.fillStyle='rgba(255,255,255,.08)';
+  roundRect(ctx,W/2-220,64,440,72,36); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.5)';
+  ctx.font='500 28px "Plus Jakarta Sans",sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('@thenewyou.indonesia',W/2,108);
+  ctx.restore();
+
+  /* Rarity */
+  ctx.fillStyle=hexA(c,.15);
+  roundRect(ctx,W/2-280,168,560,76,38); ctx.fill();
+  ctx.strokeStyle=hexA(c,.5); ctx.lineWidth=2;
+  roundRect(ctx,W/2-280,168,560,76,38); ctx.stroke();
+  ctx.fillStyle=c;
+  ctx.font='bold 28px "Plus Jakarta Sans",sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('🔮 Hanya '+arch.rarity+'% orang memiliki tipe ini',W/2,214);
+
+  /* Archetype label */
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  ctx.font='600 26px "Plus Jakarta Sans",sans-serif';
+  ctx.fillText('TIPE KEPEMIMPINANMU',W/2,298);
+
+  /* BIG emoji */
+  ctx.font='120px serif';
+  ctx.textAlign='center';
+  ctx.fillText(arch.emoji,W/2,430);
+
+  /* Name */
+  var ng=ctx.createLinearGradient(W*.2,0,W*.8,0);
+  ng.addColorStop(0,c); ng.addColorStop(1,c2||'#fff');
+  ctx.fillStyle=ng;
+  ctx.font='bold 88px "Syne","Plus Jakarta Sans",sans-serif';
+  ctx.textAlign='center';
+  /* split name if long */
+  var nparts=arch.name.split(' ');
+  if(nparts.length>=3){
+    ctx.fillText(nparts.slice(0,2).join(' '),W/2,530);
+    ctx.fillText(nparts.slice(2).join(' '),W/2,624);
+  } else {
+    ctx.fillText(arch.name,W/2,560);
+  }
+
+  /* Tagline */
+  ctx.fillStyle='rgba(255,255,255,.45)';
+  ctx.font='italic 30px "Plus Jakarta Sans",sans-serif';
+  wrapTextCenter(ctx,arch.tagline,W/2,680,W-160,42);
+
+  /* Divider */
+  ctx.strokeStyle='rgba(255,255,255,.1)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(80,750); ctx.lineTo(W-80,750); ctx.stroke();
+
+  /* Maturity */
+  ctx.fillStyle='rgba(255,255,255,.3)';
+  ctx.font='500 24px "Plus Jakarta Sans",sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('LEVEL KEPEMIMPINAN',80,800);
+  ctx.fillStyle='#fff';
+  ctx.font='bold 42px "Syne","Plus Jakarta Sans",sans-serif';
+  ctx.fillText(maturity.level,80,848);
+  ctx.fillStyle=c;
+  ctx.font='36px serif';
+  ctx.fillText('★'.repeat(maturity.stars),80+ctx.measureText(maturity.level).width+20,848);
+
+  /* Score bars */
+  var barY=900, barW=W-160, barH=18;
+  ctx.font='600 28px "Plus Jakarta Sans",sans-serif';
+  sorted.forEach(function(k,i){
+    var p=pcts[k]; var col=dimColors[k]; var y=barY+i*128;
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    ctx.textAlign='left';
+    ctx.fillText(dimNames[k],80,y);
+    ctx.fillStyle=col;
+    ctx.textAlign='right';
+    ctx.fillText(p+'%',W-80,y);
+    ctx.textAlign='left';
+    /* bg bar */
+    ctx.fillStyle='rgba(255,255,255,.08)';
+    roundRect(ctx,80,y+12,barW,barH,9); ctx.fill();
+    /* fill bar */
+    var bg2=ctx.createLinearGradient(80,0,80+barW*(p/100),0);
+    bg2.addColorStop(0,col+'80'); bg2.addColorStop(1,col);
+    ctx.fillStyle=bg2;
+    roundRect(ctx,80,y+12,Math.max(barW*(p/100),18),barH,9); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.3)';
+    ctx.font='400 22px "Plus Jakarta Sans",sans-serif';
+    ctx.fillText(p>=75?'Kekuatan Utama':p>=60?'Berkembang Baik':p>=45?'Dalam Proses':'Perlu Perhatian',80,y+50);
+    ctx.font='600 28px "Plus Jakarta Sans",sans-serif';
+  });
+
+  /* Bottom brand — full CTA section */
+  var bbStart=1680;
+
+  /* gradient bg for bottom */
+  var bbg=ctx.createLinearGradient(0,bbStart,0,H);
+  bbg.addColorStop(0,'rgba(8,8,16,0)');
+  bbg.addColorStop(.2,'rgba(8,8,16,.95)');
+  bbg.addColorStop(1,'#080810');
+  ctx.fillStyle=bbg; ctx.fillRect(0,bbStart,W,H-bbStart);
+
+  /* pink accent bar */
+  var pinkG=ctx.createLinearGradient(0,0,W,0);
+  pinkG.addColorStop(0,c); pinkG.addColorStop(1,c2||'#8b5cf6');
+  ctx.fillStyle=pinkG; ctx.fillRect(0,bbStart+60,W,4);
+
+  if(name){
+    ctx.fillStyle='rgba(255,255,255,.4)';
+    ctx.font='400 26px "Plus Jakarta Sans",sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('Hasil untuk: '+name,W/2,bbStart+110);
+  }
+
+  /* "follow for more" — the viral CTA */
+  ctx.fillStyle='rgba(255,255,255,.45)';
+  ctx.font='500 30px "Plus Jakarta Sans",sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('follow for more ↓',W/2, name ? bbStart+168 : bbStart+120);
+
+  /* Big handle */
+  var handleGrad=ctx.createLinearGradient(W*.2,0,W*.8,0);
+  handleGrad.addColorStop(0,c); handleGrad.addColorStop(1,c2||'#fff');
+  ctx.fillStyle=handleGrad;
+  ctx.font='bold 58px "Plus Jakarta Sans",sans-serif';
+  ctx.textAlign='center';
+  var handleY = name ? bbStart+248 : bbStart+200;
+  ctx.fillText('@thenewyou.indonesia', W/2, handleY);
+
+  /* tagline */
+  ctx.fillStyle='rgba(255,255,255,.3)';
+  ctx.font='400 26px "Plus Jakarta Sans",sans-serif';
+  ctx.fillText('Kepemimpinan · Growth · Personal Development', W/2, handleY+48);
+
+  /* small ref */
+  ctx.fillStyle='rgba(255,255,255,.18)';
+  ctx.font='400 22px "Plus Jakarta Sans",sans-serif';
+  ctx.fillText('DNA Kepemimpinan · Bass & Avolio (1994)', W/2, handleY+90);
+
+  /* Show preview */
+  var prev=document.getElementById('prevCanvas');
+  if(prev){
+    prev.style.display='block';
+    var ratio=window.devicePixelRatio||1;
+    var dw=Math.min(window.innerWidth-80,420);
+    var dh=dw*(H/W);
+    prev.style.width=dw+'px'; prev.style.height=dh+'px';
+    prev.width=dw*ratio; prev.height=dh*ratio;
+    var pc=prev.getContext('2d');
+    pc.scale(ratio,ratio);
+    pc.drawImage(C,0,0,dw,dh);
+    var dlBtn=document.getElementById('btnDl');
+    if(dlBtn){
+      dlBtn.style.display='flex';
+      dlBtn.onclick=function(){
+        var a=document.createElement('a');
+        a.download='leadership-'+arch.id.toLowerCase()+'-thenewyou.png';
+        a.href=C.toDataURL('image/png');
+        a.click();
+      };
+    }
+    document.getElementById('btnGen').textContent='✓ Card siap! Scroll ke bawah';
+    prev.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+/* ── Canvas utils ── */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function wrapTextCenter(ctx,text,cx,y,maxW,lh){
+  var words=text.split(' '),line='';
+  for(var n=0;n<words.length;n++){
+    var t=line+words[n]+' ';
+    if(ctx.measureText(t).width>maxW&&n>0){
+      ctx.fillText(line.trim(),cx,y);line=words[n]+' ';y+=lh;
+    } else line=t;
+  }
+  ctx.fillText(line.trim(),cx,y);
+}
+function hexRGB(hex){
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return{r:r,g:g,b:b};
+}
+function hexA(hex,a){
+  var c=hexRGB(hex);return'rgba('+c.r+','+c.g+','+c.b+','+a+')';
+}
+</script>
+</body>
+</html>
